@@ -1,82 +1,82 @@
 Git command cheat sheet
 
 Setup and identity
-git --version
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-git config --list
+git --version                         # Show the installed Git version.
+git config --global user.name "Your Name" # Set your commit author name globally.
+git config --global user.email "you@example.com" # Set your commit author email globally.
+git config --list                     # List configured Git settings.
 
 Create or copy a repository
-git init
-git clone <repository-url>
+git init                              # Create a Git repository in the current directory.
+git clone <repository-url>            # Copy a remote repository to your computer.
 
 Inspect status and history
-git status
-git log
-git log --oneline --graph --decorate --all
-git diff
-git diff --staged
-git show <commit>
-git blame <file>
+git status                            # Show changed, staged, and untracked files.
+git log                               # Show commit history.
+git log --oneline --graph --decorate --all # Show compact, graph-formatted history for all branches.
+git diff                              # Show unstaged changes.
+git diff --staged                     # Show staged changes.
+git show <commit>                     # Show details and changes for a commit or object.
+git blame <file>                      # Show who last changed each line of a file.
 
 Stage and commit changes
-git add <file>
-git add .
-git add -p
-git commit -m "message"
-git commit --amend
-git restore <file>
-git restore --staged <file>
-git rm <file>
-git mv <old-path> <new-path>
+git add <file>                        # Stage a file's changes for commit.
+git add .                             # Stage changes under the current directory.
+git add -p                            # Interactively choose change sections to stage.
+git commit -m "message"               # Create a commit with a message.
+git commit --amend                    # Replace the most recent commit.
+git restore <file>                   # Discard unstaged changes to a file.
+git restore --staged <file>           # Unstage a file while keeping its changes.
+git rm <file>                         # Remove a file and stage the removal.
+git mv <old-path> <new-path>          # Move or rename a file and stage the change.
 
 Branches
-git branch
-git branch <branch-name>
-git switch <branch-name>
-git switch -c <branch-name>
-git branch -d <branch-name>
-git branch -D <branch-name>
-git merge <branch-name>
-git rebase <branch-name>
-git rebase --continue
-git rebase --abort
+git branch                            # List local branches.
+git branch <branch-name>             # Create a branch.
+git switch <branch-name>             # Switch to a branch.
+git switch -c <branch-name>          # Create and switch to a branch.
+git branch -d <branch-name>          # Delete a merged branch safely.
+git branch -D <branch-name>          # Force-delete a branch.
+git merge <branch-name>              # Merge a branch into the current branch.
+git rebase <branch-name>             # Replay current-branch commits on another branch.
+git rebase --continue                # Continue a rebase after resolving conflicts.
+git rebase --abort                   # Cancel the current rebase.
 
 Remote repositories
-git remote -v
-git remote add origin <repository-url>
-git fetch
-git pull
-git pull --rebase
-git push
-git push -u origin <branch-name>
-git push --delete origin <branch-name>
+git remote -v                        # List remotes and their URLs.
+git remote add origin <repository-url> # Add a remote named origin.
+git fetch                            # Download remote updates without integrating them.
+git pull                             # Fetch and integrate updates from the tracked remote branch.
+git pull --rebase                    # Fetch updates and replay local commits on top.
+git push                             # Send commits to the configured remote branch.
+git push -u origin <branch-name>     # Push a branch and set its upstream tracking branch.
+git push --delete origin <branch-name> # Delete a branch from the remote.
 
 Tags
-git tag
-git tag <tag-name>
-git tag -a <tag-name> -m "message"
-git push origin <tag-name>
-git push origin --tags
-git tag -d <tag-name>
+git tag                              # List tags.
+git tag <tag-name>                   # Create a lightweight tag at the current commit.
+git tag -a <tag-name> -m "message"   # Create an annotated tag with a message.
+git push origin <tag-name>           # Push one tag to origin.
+git push origin --tags               # Push all local tags to origin.
+git tag -d <tag-name>                # Delete a local tag.
 
 Stash changes
-git stash
-git stash push -m "message"
-git stash list
-git stash pop
-git stash apply
-git stash drop
+git stash                            # Save tracked changes temporarily.
+git stash push -m "message"          # Save changes in a named stash.
+git stash list                       # List saved stashes.
+git stash pop                        # Apply and remove the latest stash.
+git stash apply                      # Apply the latest stash without removing it.
+git stash drop                       # Remove the latest stash.
 
 Undo and recovery
-git revert <commit>
-git reset --soft <commit>
-git reset --mixed <commit>
-git reset --hard <commit>
-git reflog
+git revert <commit>                  # Create a new commit that reverses a commit.
+git reset --soft <commit>            # Move HEAD, keeping changes staged.
+git reset --mixed <commit>           # Move HEAD, keeping changes unstaged (default mode).
+git reset --hard <commit>            # Move HEAD and discard changes; use with care.
+git reflog                           # Show recent HEAD and branch movements for recovery.
 
 Search and cleanup
-git grep "<text>"
-git clean -n
-git clean -fd
-git help <command>
+git grep "<text>"                     # Search tracked files for text.
+git clean -n                         # Preview untracked files that cleanup would remove.
+git clean -fd                        # Remove untracked files and directories; use with care.
+git help <command>                   # Open help for a Git command.
